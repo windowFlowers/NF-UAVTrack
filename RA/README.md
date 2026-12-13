@@ -1,10 +1,10 @@
-# RA: Recovery Augmentation for UAV single-object tracking
+# RA: detector-assisted re-acquisition plug-in for UAV single-object tracking
 
 This folder holds the code for the re-acquisition plug-in (RA) from the NF-UAVTrack paper. It contains the RA module, adapters for eight host trackers, and the evaluation scripts. The NF-UAVTrack dataset itself is documented in the [top-level README](../README.md) and hosted on [Hugging Face](https://huggingface.co/datasets/windowflower/NF-UAVTrack).
 
 ## What RA does
 
-RA wraps an existing tracker without retraining it. The tracker is only used through a black-box interface: step on a frame, take or restore a snapshot of its state, and set its box. On every frame:
+RA wraps an existing tracker without retraining it. The tracker is used through a thin per-tracker adapter: step on a frame, take or restore a snapshot of its state, and set its box. On every frame:
 
 1. **Pass 1.** The host tracker runs unchanged. Its own confidence `p1` is read (for example, the peak of its score map).
 2. **Trigger.** RA acts only if `p1 < tau`.
@@ -91,7 +91,9 @@ Weights and the commits used are listed in `configs/paper_configs.json`. For `si
    python tools/build_yolo_cache.py --weights yolov12m.pt --manifest manifests/test.json --out det_cache
    ```
 
-   Any detector can be used if its output is written in the same format, `{"dets": {"000001.jpg": [[x, y, w, h, conf], ...]}}`. The YOLOv12-M weights trained for the paper are not part of this repository.
+   To reproduce the reported results, use the cached detections from Release v1.1. Alternatively, generate the caches separately: the original YOLOv12-M weights for the 52 original sequences (`--domains DDT,MAVVID,NF_UAVTrack,DUT_AntiUAV` in `make_manifest.py`) and the detector retrained without Anti-UAV near-duplicates for the 91 Anti-UAV RGB sequences (`--domains AntiUAV_RGB`); both weights are in Release v1.1.
+
+   Any detector can be used if its output is written in the same format, `{"dets": {"000001.jpg": [[x, y, w, h, conf], ...]}}`. The YOLOv12-M weights trained for the paper are attached to Release v1.1, not to the source tree.
 
 ## Running
 
@@ -129,6 +131,8 @@ Each run writes the following per sequence:
    ```
 
    Add `--exclude-domains DUT_AntiUAV` for the mean without DUT Anti-UAV.
+
+   `compare.py` uses 20,000 random sign flips without enumeration. The reported main and subset tests used the enumeration rules and Monte Carlo sample sizes given in Section 3.3.1 of the paper.
 4. **Plug-in table rows:**
 
    ```sh
@@ -137,7 +141,7 @@ Each run writes the following per sequence:
 
 5. **Ablations.** Use `--variant hard|nomo|reset|reset_nomo`, `--trigger periodic --period 8|15|30`, `--conf-min`, `--kappa1`, `--topk` and `--gate-frames` with all other settings at their defaults.
 
-Gains and AUCs are deterministic for a given environment. CI and p values use fixed random streams (seed 0). The paper's fine-tuned HIPTrack and fine-tuned MixFormerV2 checkpoints and its detector weights are not distributed here.
+Gains and AUCs are deterministic for a given environment. CI and p values use fixed random streams (seed 0). The paper's fine-tuned HIPTrack and fine-tuned MixFormerV2 checkpoints and its detector weights are attached to Release v1.1, not to the source tree.
 
 ## Citation
 

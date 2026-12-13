@@ -1,7 +1,7 @@
 """Paired per-sequence comparison of two runs (e.g. a tracker without RA vs with RA), tau selection on validation,
 and the RA plug-in table of the paper.
 
-Statistics (as in the paper): datasets weighted equally (mean of per-dataset means of per-sequence AUC, in points);
+Statistics: datasets weighted equally (mean of per-dataset means of per-sequence AUC, in points);
 95% CI from 5000 per-sequence bootstrap resamples drawn within each dataset; two-sided p from 20000 paired sign-flips;
 up/down = sequences whose AUC rises/falls by more than 0.01 points. Random draws use numpy default_rng(0).
 

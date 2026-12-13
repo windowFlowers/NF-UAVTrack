@@ -1,5 +1,5 @@
 {
- "_note": "Rows of the RA plug-in table (52 test sequences). Run directories are relative to --runs-root and follow run_ra.py --output names <tracker>_none / <tracker>_soft_t<tau>. Rows are evaluated in this order with one random generator (seed 0).",
+ "_note": "Rows of the RA plug-in table (143 test sequences across five datasets). Run directories are relative to --runs-root and follow run_ra.py --output names <tracker>_none / <tracker>_soft_t<tau>. Rows are evaluated in this order with one random generator (seed 0).",
  "rows": [
   {"label": "HIPTrack", "base": "hiptrack_none", "ra": "hiptrack_soft_t{tau}", "tau": "0.5"},
   {"label": "HIPTrack (fine-tuned)", "base": "hiptrack_ft_none", "ra": "hiptrack_ft_soft_t{tau}", "tau": "0.5"},
