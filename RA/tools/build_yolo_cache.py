@@ -1,8 +1,8 @@
 """Cache full-frame YOLO detections for every frame of every sequence in a manifest.
 
 Output: <out>/<domain>__<sequence>.json = {"weights_sha256", "dir", "dets": {image_name: [[x, y, w, h, conf], ...]}}
-with conf >= 0.05 (RA itself uses conf >= kappa0 = 0.25). Running the detector once and caching is equivalent to
-running it on demand at the trigger frames; it only lets tracker variants share the detections.
+with conf >= 0.05 (RA itself uses conf >= kappa0 = 0.25). Caching allows tracker variants to share detections.
+On-demand inference at the trigger frames may produce small numerical differences.
 The paper used YOLOv12-M (https://github.com/sunsmarterjie/yolov12, Ultralytics API), imgsz 640, FP16, batch 32.
 
   python tools/build_yolo_cache.py --weights best.pt --manifest manifests/test.json --out det_cache [--shard 0 --nshard 2]

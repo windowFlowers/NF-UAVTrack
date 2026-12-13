@@ -1,4 +1,4 @@
-"""Run a host tracker with or without Recovery Augmentation (RA) on a list of sequences (one-pass evaluation).
+"""Run a host tracker with or without detector-assisted re-acquisition (RA) on a list of sequences (one-pass evaluation).
 
   python run_ra.py --tracker hiptrack --repo /path/to/HIPTrack --checkpoint /path/to/hiptrack.pth.tar \
       --manifest manifests/test.json --variant soft --tau 0.5 --output runs/hiptrack_soft_t0.5

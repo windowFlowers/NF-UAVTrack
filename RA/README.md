@@ -36,7 +36,7 @@ RA/
 │   ├── openmmlab_siamrpn.py  maps OpenMMLab SiamRPN++ checkpoint keys to PySOT
 │   └── compat.py           import shims that let the older tracker code run on current PyTorch
 ├── eval/
-│   ├── eval_uav_sot.py     OPE metrics: success AUC, precision@20 px, normalised precision, absence-aware recall, drift, recovery time
+│   ├── eval_uav_sot.py     OPE metrics: success AUC, precision@20 px, normalised precision, absence-aware recall, drift, auxiliary recovery time (mean, IoU ≥ 0.5, no 30-frame cap; differs from the paper's 30-frame recovery protocol)
 │   ├── label_normalization.py  strict ground-truth / prediction loading (target-absent frames = NaN rows)
 │   └── compare.py          paired per-sequence bootstrap CI and sign-flip p, tau selection, plug-in table
 ├── tools/
@@ -59,7 +59,7 @@ cd NF-UAVTrack/RA
 pip install -r requirements.txt
 ```
 
-This repository does not include tracker source code or weights. Clone the official repository of each host tracker you want to use, install its requirements, and download its released weights there:
+The source tree does not include third-party tracker code or pretrained weights. Clone the official repository of each host tracker you want to use, install its requirements, and download its released weights there:
 
 | `--tracker` | Tracker | Official code | Config used (relative to the repo) | `tau` |
 | --- | --- | --- | --- | ---: |
@@ -87,11 +87,10 @@ Weights and the commits used are listed in `configs/paper_configs.json`. For `si
 3. **Detections.** Cache one detection file per sequence:
 
    ```sh
-   python tools/make_manifest.py --views views --cache-dir det_cache --split configs/splits/test_143.txt --out manifests/test.json --allow-missing
-   python tools/build_yolo_cache.py --weights yolov12m.pt --manifest manifests/test.json --out det_cache
+   python tools/make_manifest.py --views views --cache-dir det_cache --split configs/splits/test_143.txt --out manifests/test.json
    ```
 
-   To reproduce the reported results, use the cached detections from Release v1.1. Alternatively, generate the caches separately: the original YOLOv12-M weights for the 52 original sequences (`--domains DDT,MAVVID,NF_UAVTrack,DUT_AntiUAV` in `make_manifest.py`) and the detector retrained without Anti-UAV near-duplicates for the 91 Anti-UAV RGB sequences (`--domains AntiUAV_RGB`); both weights are in Release v1.1.
+   To reproduce the reported results, place the cached detections from Release v1.1 in `det_cache/`. Alternatively, build the caches in an empty directory using separate manifests (`make_manifest.py --domains ...`, then `tools/build_yolo_cache.py --weights <weights> --manifest <manifest> --out det_cache`). Use the original YOLOv12-M weights for the 52 original sequences (`--domains DDT,MAVVID,NF_UAVTrack,DUT_AntiUAV`) and the weights retrained without Anti-UAV near-duplicates for the 91 Anti-UAV RGB sequences (`--domains AntiUAV_RGB`). Both sets of weights are available in Release v1.1.
 
    Any detector can be used if its output is written in the same format, `{"dets": {"000001.jpg": [[x, y, w, h, conf], ...]}}`. The YOLOv12-M weights trained for the paper are attached to Release v1.1, not to the source tree.
 

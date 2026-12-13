@@ -1,5 +1,5 @@
 """Host-tracker adapters. Each wraps the tracker class of the *official* repository (cloned by the user) behind the
-black-box interface RA needs: init / step -> (box, score) / state / snap / restore / set_box.
+thin per-tracker interface RA needs: init / step -> (box, score) / state / snap / restore / set_box.
 Imports are lazy so that only the selected tracker's repository has to be present."""
 import importlib
 

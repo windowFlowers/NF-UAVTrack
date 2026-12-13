@@ -8,6 +8,6 @@
   "W_POS": 0.05,
   "W_VEL": 0.00625
  },
- "fit_source": "rollouts/seed42 correct-tracking segments (train pool, source-disjoint)",
+ "fit_source": "rollouts/seed42 correct-tracking segments (training pool, split by sequence)",
  "pixel_threshold": 118.50120728104777
 }

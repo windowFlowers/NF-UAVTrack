@@ -1,6 +1,6 @@
-"""Recovery Augmentation (RA): motion-gated detector re-acquisition for single-object UAV trackers.
+"""Detector-assisted re-acquisition (RA): motion-gated detector re-acquisition for single-object UAV trackers.
 
-RA wraps any tracker that exposes a black-box step / snapshot / restore / set-box interface (see ``adapters``).
+RA wraps any tracker that exposes, through a thin per-tracker adapter, a step / snapshot / restore / set-box interface (see ``adapters``).
 """
 from .kalman import FittedKF, MCC2_THRESHOLD
 from .geometry import iou, cen

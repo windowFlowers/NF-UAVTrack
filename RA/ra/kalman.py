@@ -1,7 +1,8 @@
 """Constant-velocity Kalman motion model used by RA for prediction and gating.
 
-The noise multipliers were fitted by maximum likelihood on correct-tracking segments of the training pool
-(source-disjoint from the test sequences); they are read from ``configs/chi2_gate_fit.json``.
+The noise multipliers were fitted by maximum likelihood on correctly tracked segments of the training pool.
+The training and test sets share no sequences, although some sequences contain near-duplicate frames.
+The fitted multipliers are read from ``configs/chi2_gate_fit.json``.
 """
 import json, math
 from pathlib import Path
