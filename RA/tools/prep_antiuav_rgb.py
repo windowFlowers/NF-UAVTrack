@@ -1,5 +1,5 @@
-"""Anti-UAV (Jiang et al., T-MM 2021; https://github.com/ucas-vg/Anti-UAV) visible stream -> SOT views used for the
-external-benchmark experiment: <out>/AntiUAV_RGB/<seq>/{img/000001.jpg.., groundtruth.txt}. Absent frames (exist=0 or
+"""Anti-UAV (Jiang et al., T-MM 2021; https://github.com/ucas-vg/Anti-UAV) visible stream -> SOT views of the
+Anti-UAV RGB test split of the benchmark: <out>/AntiUAV_RGB/<seq>/{img/000001.jpg.., groundtruth.txt}. Absent frames (exist=0 or
 empty rect) -> nan,nan,nan,nan. Known visible-start corrections from the Anti-UAV repository are applied.
 
   python tools/prep_antiuav_rgb.py --src /path/to/Anti-UAV-RGBT --split test --out views_antiuav_test [--shard 0 --nshard 4]

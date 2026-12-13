@@ -41,14 +41,14 @@ RA/
 │   └── compare.py          paired per-sequence bootstrap CI and sign-flip p, tau selection, plug-in table
 ├── tools/
 │   ├── nfuavtrack_to_sot.py    NF-UAVTrack (images/ + YOLO labels/) → tracking view (img/ + groundtruth.txt)
-│   ├── prep_antiuav_rgb.py     Anti-UAV visible stream → tracking view (external benchmark)
+│   ├── prep_antiuav_rgb.py     Anti-UAV visible stream → tracking view (Anti-UAV RGB test split of the benchmark)
 │   ├── make_manifest.py        sequence manifest for run_ra.py
 │   └── build_yolo_cache.py     cache YOLO detections for every frame
 └── configs/
     ├── paper_configs.json      tau per tracker and the shared RA constants used in the paper
     ├── paper_plugin_table.json rows of the plug-in table
     ├── chi2_gate_fit.json      fitted Kalman noise multipliers
-    └── splits/                 test (52 sequences), validation (16) and Anti-UAV validation (40) lists
+    └── splits/                 test_143 (benchmark, 143 sequences), test (the 52 original sequences), validation (16) and Anti-UAV validation (40) lists
 ```
 
 ## Installation
@@ -83,11 +83,11 @@ Weights and the commits used are listed in `configs/paper_configs.json`. For `si
    ```
 
    This writes `views/NF_UAVTrack/<video>/img/000001.jpg …` and `groundtruth.txt` (pixel `x,y,w,h`; `nan,nan,nan,nan` marks a target-absent frame).
-2. **Other datasets.** The paper's 52-sequence test set also uses DDT, MAV-VID and DUT Anti-UAV; the validation split uses DDT and Purdue. These datasets are not redistributed here; get them from their original sources (see the paper's Data Availability statement). Arrange them in the same layout, `views/<Dataset>/<sequence>/{img/, groundtruth.txt}`, with the sequence names in `configs/splits/`. For the Anti-UAV external benchmark, use `tools/prep_antiuav_rgb.py`.
+2. **Other datasets.** The benchmark in the paper has 143 test sequences (`configs/splits/test_143.txt`): the 52 original sequences of DDT, MAV-VID, NF-UAVTrack and DUT Anti-UAV (`configs/splits/test.txt`, also used for the ablations, detector baselines and runtime) and the 91 Anti-UAV RGB test sequences. The validation split uses DDT and Purdue. These datasets are not redistributed here; get them from their original sources (see the paper's Data Availability statement). Arrange them in the same layout, `views/<Dataset>/<sequence>/{img/, groundtruth.txt}`, with the sequence names in `configs/splits/`. Convert the Anti-UAV RGB test split with `python tools/prep_antiuav_rgb.py --src /path/to/Anti-UAV-RGBT --split test --out views`.
 3. **Detections.** Cache one detection file per sequence:
 
    ```sh
-   python tools/make_manifest.py --views views --cache-dir det_cache --split configs/splits/test.txt --out manifests/test.json --allow-missing
+   python tools/make_manifest.py --views views --cache-dir det_cache --split configs/splits/test_143.txt --out manifests/test.json --allow-missing
    python tools/build_yolo_cache.py --weights yolov12m.pt --manifest manifests/test.json --out det_cache
    ```
 
@@ -121,7 +121,7 @@ Each run writes the following per sequence:
    ```
 
    The rule is the best dataset-equal AUC, with ties within 0.01 points going to the tau closest to 0.5. The values selected in the paper are in `configs/paper_configs.json`.
-2. **Test.** On the 52 test sequences, run `--variant none` and `--variant soft --tau <selected>` for each tracker.
+2. **Test.** On the 143 test sequences (`test_143.txt`), run `--variant none` and `--variant soft --tau <selected>` for each tracker.
 3. **Paired comparison** of one tracker:
 
    ```sh
